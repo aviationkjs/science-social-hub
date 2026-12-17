@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>궁금해! 과학·사회 20초</title>
+<style>
+:root{--ink:#eaf2ff;--mute:#9fb3d1;--card:#101c36;--line:#24365e;--gold:#ffc65a;--sci:#5fb6ff;--soc:#ff9d6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050b1c;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+body{background:radial-gradient(1200px 600px at 70% -10%,#16306a55,transparent),radial-gradient(900px 500px at 0% 20%,#2a1a5a40,transparent),#050b1c;min-height:100vh}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 20px 30px,#fff9,transparent),radial-gradient(1px 1px at 120px 80px,#fff8,transparent),radial-gradient(1.2px 1.2px at 200px 150px,#cfe0ffa0,transparent),radial-gradient(1px 1px at 60px 190px,#fff7,transparent);background-size:240px 220px;opacity:.7}
+header{position:relative;max-width:1100px;margin:0 auto;padding:56px 20px 18px}
+h1{margin:0;font-size:clamp(28px,5vw,46px);letter-spacing:-.02em}
+h1 b{color:var(--gold)}
+header p{margin:10px 0 0;color:var(--mute);font-size:clamp(15px,2.2vw,18px);max-width:620px;line-height:1.55}
+.bar{max-width:1100px;margin:14px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:relative}
+.chip{border:1px solid var(--line);background:#0d1830;color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#241a00;border-color:var(--gold);font-weight:700}
+.sp{flex:1}
+.all{background:linear-gradient(90deg,#2b6cff,#7a4dff);border:0;color:#fff;font-weight:700}
+main{position:relative;max-width:1100px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card.live{cursor:pointer}
+.card.live:hover{transform:translateY(-3px);border-color:var(--gold)}
+.poster{position:relative;aspect-ratio:16/9;background:#081028;overflow:hidden}
+.poster iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.poster .soon{position:absolute;inset:0;display:grid;place-items:center;color:#5d7099;font-size:15px;background:repeating-linear-gradient(135deg,#0a1430,#0a1430 14px,#0d1a3a 14px,#0d1a3a 28px)}
+.play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#ffffffee;color:#111;display:grid;place-items:center;font-size:18px;box-shadow:0 4px 14px #0008}
+.num{position:absolute;left:12px;top:10px;font-weight:800;font-size:13px;background:#050b1ccc;border-radius:8px;padding:4px 9px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.body h2{margin:0;font-size:19px}
+.body p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.tag{border-radius:6px;padding:3px 8px;background:#1a2a50;color:#c9d9f7}
+.tag.sci{background:#123a63;color:var(--sci)}.tag.soc{background:#5a2a14;color:var(--soc)}
+#modal{position:fixed;inset:0;background:#030813ee;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:12px}
+#modal.on{display:flex}
+#frame{width:min(96vw,calc((100vh - 130px)*16/9));aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.mbar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.mbar span{color:var(--mute);font-size:14px;min-width:150px;text-align:center}
+footer{position:relative;max-width:1100px;margin:0 auto;padding:10px 20px 50px;color:#6d82a8;font-size:13px;line-height:1.7}
+a{color:#8fb6ff}
+.tabs{position:relative;max-width:1100px;margin:6px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#0d1830;color:var(--mute);border-radius:12px 12px 0 0;padding:12px 20px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.tab.on{background:linear-gradient(180deg,#1b2f63,#101c36);color:#fff;border-color:#4a6fd0}
+.tag.fut{background:#33215e;color:#c6a8ff}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header>
+  <h1>궁금해! <b>과학·사회</b> 20초</h1>
+  <p>초등 고학년이 궁금해하는 과학·사회 질문 10개를 20초 3D 애니메이션으로 풀어 봤어요. 카드를 눌러 보세요.</p>
+</header>
+<div class="tabs"><button class="tab on" data-t="now">지금 궁금해 · 20초</button><button class="tab" data-t="fut">미래 사회 · 30초</button><button class="tab" data-t="sense">시사 상식 · 60초</button><button class="tab" data-t="hist">세계사 · 60초</button></div>
+<div class="bar">
+  <button class="chip" data-f="all" data-for="now sense hist" aria-pressed="true">전체</button>
+  <button class="chip" data-f="sci" data-for="now" aria-pressed="false">과학</button>
+  <button class="chip" data-f="soc" data-for="now" aria-pressed="false">사회</button>
+  <button class="chip" data-f="anc" data-for="hist" aria-pressed="false">고대</button>
+  <button class="chip" data-f="mid" data-for="hist" aria-pressed="false">중세</button>
+  <button class="chip" data-f="mod" data-for="hist" aria-pressed="false">근현대</button>
+  <button class="chip" data-f="pol" data-for="sense" aria-pressed="false">정치·법</button>
+  <button class="chip" data-f="eco" data-for="sense" aria-pressed="false">경제</button>
+  <button class="chip" data-f="glo" data-for="sense" aria-pressed="false">국제·문화</button>
+  <button class="chip" data-f="med" data-for="sense" aria-pressed="false">사회·미디어</button>
+  <button class="chip" data-f="tec" data-for="sense" aria-pressed="false">과학시사</button>
+  <span class="sp"></span>
+  <button class="chip all" id="playAll">▶ 이어서 보기</button>
+</div>
+<main id="grid"></main>
+<footer>
+  효과음: <a href="https://kenney.nl/assets/category:Audio" target="_blank" rel="noopener">Kenney Audio</a> (CC0). 3D 애니메이션은 브라우저에서 바로 재생되며, 각 영상 페이지의 ⏺ 버튼(크롬)으로 MP4 저장이 가능해요.
+</footer>
+<div id="modal"><iframe id="frame" allow="autoplay; fullscreen"></iframe>
+  <div class="mbar"><button class="chip" id="prev">◀ 이전</button><span id="mt"></span><button class="chip" id="next">다음 ▶</button><button class="chip" id="close">닫기 ✕</button></div>
+</div>
+<script>
+// 편 목록: dir 이 있는 것만 재생 가능(만들어진 편). 새 편을 만들면 dir만 채우면 된다.
+const VIDEOS = [
+  { n: 1, t: '블랙홀은 어떻게 생길까?', q: '별이 죽으면 어떤 일이 벌어질까요?', k: 'sci', style: '펜화', sec: 20, unit: '우주·별', dir: '01_블랙홀', still: 18.4 },
+  { n: 2, t: '계절은 왜 바뀔까?', q: '여름과 겨울은 어떻게 달라지는 걸까요?', k: 'sci', style: '글로브', sec: 20, unit: '5학년 지구와 달', dir: '02_계절', still: 11 },
+  { n: 3, t: '번개와 천둥은 왜 생길까?', q: '번쩍 하고 나서 왜 쿵 소리는 늦게 올까요?', k: 'sci', style: '수채화', sec: 20, unit: '날씨', dir: '03_번개', still: 9.6 },
+  { n: 4, t: '화산과 지진은 왜 일어날까?', q: '땅속에서는 무슨 일이 벌어질까요?', k: 'sci', style: '아이소', sec: 20, unit: '6학년 지구', dir: '04_화산', still: 6.5 },
+  { n: 5, t: '우리 몸의 소화 여행', q: '먹은 음식은 몸속 어디로 갈까요?', k: 'sci', style: '점토', sec: 20, unit: '5학년 우리 몸', dir: '05_소화', still: 14.5 },
+  { n: 6, t: '비행기는 어떻게 하늘을 날까?', q: '무거운 비행기가 뜨는 비밀은?', k: 'sci', style: '펜화', sec: 20, unit: '힘과 운동', dir: '06_비행기', still: 19.6 },
+  { n: 7, t: '우리나라 인구가 줄고 있다고?', q: '마을에서 아이들이 줄면 어떻게 될까요?', k: 'soc', style: '마을', sec: 20, unit: '6학년 사회', dir: '07_인구', still: 11.8 },
+  { n: 8, t: '물건은 어떻게 우리 집까지 올까?', q: '바다 건너 물건이 집에 오는 길은?', k: 'soc', style: '글로브', sec: 20, unit: '무역·물류', dir: '08_물류', still: 10.5 },
+  { n: 9, t: '민주주의와 선거는 어떻게 작동할까?', q: '대표는 어떻게 뽑고, 힘은 어떻게 나눌까요?', k: 'soc', style: '마을', sec: 20, unit: '6학년 정치', dir: '09_선거', still: 15 },
+  { n: 10, t: '기후 변화와 탄소중립', q: '지구가 더워지면 어떻게 될까요?', k: 'soc', style: '수채화', sec: 20, unit: '환경', dir: '10_기후', still: 15.5 },
+  { n: 11, t: '물은 어떻게 돌고 돌까?', q: '바닷물은 어떻게 비가 되어 돌아올까요?', k: 'sci', style: '수채화', sec: 20, unit: '물의 순환', dir: '11_물순환', still: 19.2 },
+  { n: 12, t: '쓰레기는 어디로 갈까?', q: '분리한 쓰레기는 어떤 길을 갈까요?', k: 'soc', style: '마을', sec: 20, unit: '환경·분리배출', dir: '12_분리배출', still: 11 },
+  { n: 13, t: '우리 역사의 큰 흐름', q: '옛 나라부터 오늘까지, 어떻게 이어졌을까요?', k: 'soc', style: '펜화', sec: 20, unit: '한국 역사', dir: '13_역사', still: 14.8 }
+];
+const FUTURE = [
+  { n: 'F01', t: '자율주행차와 미래 도시', q: '운전대 없는 차가 도시를 바꾸면 어떻게 될까요?', k: 'fut', style: '아이소', sec: 30, unit: '미래 사회·기술', dir: 'F01_자율주행', still: 19.5 },
+  { n: 'F02', t: '인공지능(AI)과 직업의 변화', q: 'AI가 많아지면 어떤 일이 달라질까요?', k: 'fut', style: '펜화', sec: 30, unit: '미래 사회·기술', dir: 'F02_AI직업', still: 18 },
+  { n: 'F03', t: '돌봄 로봇과 함께 사는 집', q: '로봇이 도와주면 사람은 무엇을 할까요?', k: 'fut', style: '점토', sec: 30, unit: '미래 사회·기술', dir: 'F03_돌봄로봇', still: 18 },
+  { n: 'F04', t: '달 기지와 우주 여행', q: '달에서 살려면 무엇이 필요할까요?', k: 'fut', style: '점토', sec: 30, unit: '미래 사회·기술', dir: 'F04_달기지', still: 19 },
+  { n: 'F05', t: '햇빛과 바람으로 도시를 밝히기', q: '해가 없을 땐 전기를 어떻게 쓸까요?', k: 'fut', style: '수채화', sec: 30, unit: '미래 사회·기술', dir: 'F05_에너지', still: 20 },
+  { n: 'F06', t: '수직 농장과 미래 식량', q: '땅이 부족해도 채소를 키울 수 있을까요?', k: 'fut', style: '아이소', sec: 30, unit: '미래 사회·기술', dir: 'F06_수직농장', still: 20 },
+  { n: 'F07', t: '멀리서 받는 진료', q: '먼 마을에서도 의사를 만날 수 있을까요?', k: 'fut', style: '글로브', sec: 30, unit: '미래 사회·기술', dir: 'F07_원격의료', still: 20 },
+  { n: 'F08', t: '미래의 학교와 AI 선생님', q: 'AI가 가르치면 선생님은 무엇을 할까요?', k: 'fut', style: '마을', sec: 30, unit: '미래 사회·기술', dir: 'F08_미래학교', still: 19 },
+  { n: 'F09', t: '드론 배송과 하늘길', q: '하늘로 물건이 오면 도시는 어떻게 될까요?', k: 'fut', style: '마을', sec: 30, unit: '미래 사회·기술', dir: 'F09_드론배송', still: 20 },
+  { n: 'F10', t: '가짜 영상 구별하기', q: '영상이 진짜인지 어떻게 알까요?', k: 'fut', style: '펜화', sec: 30, unit: '미래 사회·기술', dir: 'F10_딥페이크', still: 22 }
+];
+const SENSE = [
+  { n: 'S01', t: '국회는 무슨 일을 할까?', q: '법을 만드는 곳은 어디일까요?', k: 'pol', style: '마을', sec: 60, unit: '시사 상식', dir: 'S01_국회', still: 27.5 },
+  { n: 'S02', t: '법은 어떻게 만들어질까?', q: '아이디어가 법이 되기까지 어떤 길을 갈까요?', k: 'pol', style: '아이소', sec: 60, unit: '시사 상식', dir: 'S02_법만들기', still: 27.5 },
+  { n: 'S03', t: '우리 지역의 일꾼, 지방자치', q: '동네 일은 누가 정할까요?', k: 'pol', style: '마을', sec: 60, unit: '시사 상식', dir: 'S03_지방자치', still: 27.5 },
+  { n: 'S04', t: '세금은 어디에 쓰일까?', q: '내가 낸 세금은 어디로 갈까요?', k: 'pol', style: '아이소', sec: 60, unit: '시사 상식', dir: 'S04_세금', still: 27.5 },
+  { n: 'S05', t: '헌법과 기본권', q: '모든 법의 으뜸 약속은 무엇일까요?', k: 'pol', style: '펜화', sec: 60, unit: '시사 상식', dir: 'S05_헌법', still: 28.7 },
+  { n: 'S06', t: '물가는 왜 오를까?', q: '같은 돈인데 왜 더 적게 살까요?', k: 'eco', style: '점토', sec: 60, unit: '시사 상식', dir: 'S06_물가', still: 27.5 },
+  { n: 'S07', t: '환율이란 무엇일까?', q: '나라마다 다른 돈은 어떻게 바꿀까요?', k: 'eco', style: '글로브', sec: 60, unit: '시사 상식', dir: 'S07_환율', still: 27.5 },
+  { n: 'S08', t: '금리와 저축', q: '돈을 맡기면 왜 더 늘어날까요?', k: 'eco', style: '점토', sec: 60, unit: '시사 상식', dir: 'S08_금리', still: 27.5 },
+  { n: 'S09', t: '용돈으로 배우는 경제', q: '쓰고 모으고 나누는 균형은?', k: 'eco', style: '마을', sec: 60, unit: '시사 상식', dir: 'S09_용돈', still: 27.5 },
+  { n: 'S10', t: '공정무역', q: '초콜릿 한 개 뒤에는 누가 있을까요?', k: 'eco', style: '글로브', sec: 60, unit: '시사 상식', dir: 'S10_공정무역', still: 27.5 },
+  { n: 'S11', t: '유엔(UN)이 하는 일', q: '나라들은 어떻게 평화를 지킬까요?', k: 'glo', style: '글로브', sec: 60, unit: '시사 상식', dir: 'S11_유엔', still: 27.5 },
+  { n: 'S12', t: '난민은 누구일까?', q: '집을 떠나야 하는 사람들은 왜 생길까요?', k: 'glo', style: '수채화', sec: 60, unit: '시사 상식', dir: 'S12_난민', still: 27.5 },
+  { n: 'S13', t: '한류, 문화가 나라 밖으로', q: '노래와 이야기는 어떻게 세계로 갈까요?', k: 'glo', style: '글로브', sec: 60, unit: '시사 상식', dir: 'S13_한류', still: 27.5 },
+  { n: 'S14', t: '나라의 상징', q: '우리나라를 나타내는 것은 무엇일까요?', k: 'glo', style: '펜화', sec: 60, unit: '시사 상식', dir: 'S14_나라상징', still: 16.7 },
+  { n: 'S15', t: '다문화 사회', q: '서로 다른 문화가 한 마을에서 살면?', k: 'med', style: '마을', sec: 60, unit: '시사 상식', dir: 'S15_다문화', still: 27.5 },
+  { n: 'S16', t: '모두를 위한 디자인', q: '계단 대신 경사로가 필요한 이유는?', k: 'med', style: '아이소', sec: 60, unit: '시사 상식', dir: 'S16_배리어프리', still: 21.5 },
+  { n: 'S17', t: '가짜 뉴스 구별하기', q: '뉴스가 사실인지 어떻게 확인할까요?', k: 'med', style: '펜화', sec: 60, unit: '시사 상식', dir: 'S17_가짜뉴스', still: 28.7 },
+  { n: 'S18', t: '개인정보와 SNS 안전', q: '올리기 전에 무엇을 생각할까요?', k: 'med', style: '펜화', sec: 60, unit: '시사 상식', dir: 'S18_개인정보', still: 28.7 },
+  { n: 'S19', t: '감염병과 백신', q: '예방접종은 몸속에서 무슨 일을 할까요?', k: 'tec', style: '점토', sec: 60, unit: '시사 상식', dir: 'S19_백신', still: 27.5 },
+  { n: 'S20', t: '우리나라 우주 발사체 누리호', q: '로켓은 어떻게 우주로 갈까요?', k: 'tec', style: '아이소', sec: 60, unit: '시사 상식', dir: 'S20_누리호', still: 27.5 }
+];
+const WORLD = [
+  { n: 'H01', t: '피라미드는 왜 지었을까?', q: '거대한 돌 건물에는 어떤 이야기가 있을까요?', k: 'anc', style: '책가도', sec: 60, unit: '세계사', dir: 'H01_피라미드', still: 27.5 },
+  { n: 'H02', t: '로마는 어떻게 큰 나라가 됐을까?', q: '작은 도시가 지중해를 이은 비결은?', k: 'anc', style: '글로브', sec: 60, unit: '세계사', dir: 'H02_로마', still: 27.5 },
+  { n: 'H03', t: '실크로드, 비단이 길을 만들다', q: '비단은 어떻게 먼 나라까지 갔을까요?', k: 'anc', style: '글로브', sec: 60, unit: '세계사', dir: 'H03_실크로드', still: 27.5 },
+  { n: 'H04', t: '종이와 인쇄술의 발명', q: '책은 어떻게 많이 만들게 됐을까요?', k: 'mid', style: '보자기', sec: 60, unit: '세계사', dir: 'H04_종이인쇄', still: 27.5 },
+  { n: 'H05', t: '중세 성과 기사', q: '성에서는 누가 어떻게 살았을까요?', k: 'mid', style: '마을', sec: 60, unit: '세계사', dir: 'H05_중세성', still: 27.5 },
+  { n: 'H06', t: '대항해 시대, 바다로 나간 사람들', q: '왜 먼 바다로 나갔을까요?', k: 'mod', style: '글로브', sec: 60, unit: '세계사', dir: 'H06_대항해', still: 27.5 },
+  { n: 'H07', t: '르네상스, 다시 태어난 생각', q: '다시 태어난다는 건 무슨 뜻일까요?', k: 'mod', style: '버라이어티', sec: 60, unit: '세계사', dir: 'H07_르네상스', still: 27.5 },
+  { n: 'H08', t: '산업혁명, 기계가 세상을 바꾸다', q: '기계는 세상을 어떻게 바꿨을까요?', k: 'mod', style: '아이소', sec: 60, unit: '세계사', dir: 'H08_산업혁명', still: 27.5 },
+  { n: 'H09', t: '프랑스 혁명과 자유·평등·박애', q: '왜 사람들은 거리로 나왔을까요?', k: 'mod', style: '버라이어티', sec: 60, unit: '세계사', dir: 'H09_프랑스혁명', still: 27.5 },
+  { n: 'H10', t: '두 번의 세계대전, 왜 일어났을까?', q: '큰 전쟁은 어떻게 시작됐을까요?', k: 'mod', style: '책가도', sec: 60, unit: '세계사', dir: 'H10_세계대전', still: 27.5 }
+];
+let tab = 'now';
+const LIST = () => tab === 'now' ? VIDEOS : tab === 'fut' ? FUTURE : tab === 'hist' ? WORLD : SENSE;
+let filter = 'all', cur = -1, timer = null, chain = false;
+const grid = document.getElementById('grid'), modal = document.getElementById('modal'), frame = document.getElementById('frame');
+const kname = { sci: '과학', soc: '사회', fut: '상상 속 미래', pol: '정치·법', eco: '경제', glo: '국제·문화', med: '사회·미디어', tec: '과학시사', anc: '고대', mid: '중세', mod: '근현대' };
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), { rootMargin: "200px" });
+function render() {
+  grid.innerHTML = '';
+  LIST().forEach((v, i) => {
+    if (filter !== 'all' && v.k !== filter) return;
+    const live = !!v.dir, c = document.createElement('div'); c.className = 'card' + (live ? ' live' : '');
+    c.innerHTML = `<div class="poster">${live ? `<iframe scrolling="no" data-src="${v.dir}/index.html#render&t=${v.still || 2}" title="${v.t}"></iframe><div class="play">▶</div>` : '<div class="soon">준비 중</div>'}<span class="num">${String(v.n).padStart(2, '0')}</span></div>
+      <div class="body"><h2>${v.t}</h2><p>${v.q}</p><div class="tags"><span class="tag ${v.k}">${kname[v.k]}</span><span class="tag">${v.style}</span><span class="tag">${v.sec}초</span><span class="tag">${v.unit}</span></div></div>`;
+    if (live) c.onclick = () => open(i, false);
+    grid.appendChild(c);
+  });
+  grid.querySelectorAll("iframe[data-src]").forEach(f => io.observe(f));
+}
+function liveList() { return LIST().map((v, i) => v.dir && (filter === 'all' || v.k === filter) ? i : -1).filter(i => i >= 0); }
+function open(i, auto) {
+  cur = i; chain = auto; const v = LIST()[i]; clearTimeout(timer);
+  frame.src = v.dir + '/index.html'; document.getElementById('mt').textContent = `${String(v.n).padStart(2, '0')} ${v.t}`; modal.classList.add('on');
+  // 안내: 영상 안의 ▶ 버튼을 누르면 재생돼요 (브라우저 소리 정책). 이어 보기는 길이만큼 기다렸다가 다음 편으로.
+  frame.onload = () => {
+    let tries = 0; const wait = setInterval(() => {   // 영상이 준비(샘플 디코드 → START)되면 재생 버튼을 눌러 준다
+      try { if (frame.contentWindow.__kit) { clearInterval(wait); frame.contentWindow.document.getElementById('big').click(); if (chain) timer = setTimeout(() => step(1), (v.sec + 1.5) * 1000); } } catch (e) { clearInterval(wait); }
+      if (++tries > 60) clearInterval(wait);
+    }, 100);
+  };
+}
+function step(d) { const L = liveList(); if (!L.length) return; let k = L.indexOf(cur); k = (k + d + L.length) % L.length; if (d > 0 && chain && L.indexOf(cur) === L.length - 1) return closeModal(); open(L[k], chain); }
+function closeModal() { clearTimeout(timer); modal.classList.remove('on'); frame.src = 'about:blank'; }
+document.querySelectorAll('.chip[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.chip[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.t; filter = 'all'; document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.chip[data-f]').forEach(x => { x.style.display = x.dataset.for.split(' ').includes(tab) ? '' : 'none'; x.setAttribute('aria-pressed', x.dataset.f === 'all'); }); document.querySelector('h1').innerHTML = tab === 'now' ? '궁금해! <b>과학·사회</b> 20초' : tab === 'fut' ? '궁금해! <b>미래 사회</b> 30초' : tab === 'hist' ? '이야기로 보는 <b>세계사</b> 60초' : '알아두면 좋은 <b>시사 상식</b> 60초'; document.querySelector('header p').textContent = tab === 'hist' ? '피라미드에서 세계대전까지, 세계사의 큰 흐름 10가지를 1분 3D 애니메이션으로 만나요. 사실 위주로 쉽게 풀었어요.' : tab === 'sense' ? '뉴스에서 자주 듣는 말을 1분 안에 쉽게 풀어 봤어요. 특정 정당이나 사건이 아니라 개념과 상식을 다뤄요.' : tab === 'now' ? '초등 고학년이 궁금해하는 과학·사회 질문 10개를 20초 3D 애니메이션으로 풀어 봤어요. 카드를 눌러 보세요.' : '앞으로 우리 사회는 어떻게 달라질까요? 상상해 본 미래 10가지를 30초 애니메이션으로 살펴봐요. 좋은 점과 걱정되는 점을 함께 생각해 봐요.'; render(); });
+document.getElementById('playAll').onclick = () => { const L = liveList(); if (L.length) open(L[0], true); };
+document.getElementById('prev').onclick = () => step(-1); document.getElementById('next').onclick = () => step(1); document.getElementById('close').onclick = closeModal;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.querySelectorAll(".chip[data-f]").forEach(x => { x.style.display = x.dataset.for.split(" ").includes(tab) ? "" : "none"; });
+render();
+</script>
+</body>
+</html>
